@@ -44,7 +44,7 @@
         <p>Bei <strong>Rekursion</strong> ruft eine Methode sich selbst auf, um eine kleinere Version der Aufgabe zu lösen.</p>
         <pre><code class="language-plaintext">Problem(n)
     löse einen kleinen Teil
-    löse Problem(n - 1)
+    rufe Problem(n - 1) auf - "kleineres Problem"
     kombiniere die Ergebnisse</code></pre>
         <p>Jeder Aufruf bearbeitet einen eigenen Zwischenstand. Die Aufrufe warten aufeinander und kehren später zurück.</p>
       </section>
@@ -105,13 +105,35 @@ sum(0) = 0</code></pre>
       </section>
 
       <section>
+        <h2>Allgemeine Struktur</h2>
+        <pre><code class="language-java">rückgabeTyp rekursiveMethode(parameter) {
+    wenn (abbruchbedingung) {
+        // Basisfall
+        gib basiswert zurück;
+    } sonst {
+        // rekursiver Fall
+        // möglicherweise etwas hier machen
+        rekursiveMethode(geänderte parameter);
+        // möglicherweise etwas hier machen
+    }
+  }</code></pre>
+        <p>Jede rekursive Methode hat diese Struktur:</p>
+        <ul>
+          <li><strong>Abbruchbedingung:</strong> Prüft, ob der Basisfall erreicht ist</li>
+          <li><strong>Basisfall:</strong> Liefert direkt ein Ergebnis ohne Rekursion</li>
+          <li><strong>Rekursiver Fall:</strong> Ruft die Methode mit einem kleineren Problem auf</li>
+        </ul>
+      </section>
+
+      <section>
         <h2>Schritt 4: Aufrufe verfolgen</h2>
-        <pre><code class="language-plaintext">sum(4) = 4 + sum(3)
-       = 4 + 3 + sum(2)
-       = 4 + 3 + 2 + sum(1)
-       = 4 + 3 + 2 + 1 + sum(0)
-       = 4 + 3 + 2 + 1 + 0
-       = 10</code></pre>
+        <pre><code class="language-plaintext">
+sum(4) = 4 + sum(3)                   |         Rückgabewerte
+       = 4 + 3 + sum(2)               |               ^
+       = 4 + 3 + 2 + sum(1)           |               |
+       = 4 + 3 + 2 + 1 + sum(0)       |               |
+       = 4 + 3 + 2 + 1 + 0            v               |
+       = 10                     Methodenaufrufe       |          </code></pre>
         <p>Zuerst entstehen die Aufrufe bis zum Basisfall. Danach werden die wartenden Aufrufe von innen nach außen fertig berechnet.</p>
         <div class="small left">
               <p><strong>Versuche für ein einfaches Beispiel, die Aufrufe nachzuvollziehen:</strong></p>
